@@ -1,4 +1,3 @@
-
 const redacoes = [
   {
     titulo: "Caneta emagrecedora: saúde ou estética?",
@@ -12,7 +11,6 @@ A procura por essas canetas aumentou nos últimos anos, inclusive por influênci
 
 Portanto, nenhum método é milagroso. A caneta emagrecedora deve ser vista como uma opção de tratamento para a saúde, e não apenas como um recurso estético.`
   },
-
   {
     titulo: "O respeito às diferenças como caminho para a superação dos conflitos sociais na sociedade contemporânea",
     texto: `Vivemos em uma sociedade em que os conflitos sociais têm se intensificado, tornando fundamental o respeito às diferenças para a superação desses desafios. O respeito às diferenças é essencial para a construção de uma sociedade harmoniosa, como mostram diversos estudos e exemplos.
@@ -23,7 +21,6 @@ Muitas situações de desrespeito acontecem por motivos como homofobia e racismo
 
 Para superar esses conflitos, é necessário respeitar o outro, mesmo sem conhecê-lo. Como diz a frase: "Espalhe sementes de respeito para colher um jardim de harmonia". Para mudar essa realidade, devemos começar por cada um de nós, com o apoio da escola, do governo e da prática da gentileza.`
   },
-
   {
     titulo: "A importância do agronegócio para o Brasil",
     texto: `O agronegócio é muito importante para o Brasil, pois contribui para a produção de alimentos e para a economia do país. Sem essa atividade, teríamos dificuldades para manter diversas áreas da nossa sociedade.
@@ -36,7 +33,6 @@ Outro desafio é o transporte dos produtos. Dependendo das condições e do temp
 
 Dessa forma, é importante valorizar o agronegócio, mas também garantir uma produção responsável, com respeito à vida humana e ao meio ambiente.`
   },
-
   {
     titulo: "A cidadania que ainda não saiu do papel",
     texto: `A Constituição garante aos povos originários direitos fundamentais, mas, na prática, a cidadania indígena ainda está longe de ser uma realidade. Mesmo com leis que protegem suas terras e culturas, existem obstáculos como a demora na demarcação, as invasões e a pouca representação política.
@@ -49,7 +45,6 @@ Para corrigir essa situação, o Estado deve agir, punir aqueles que desrespeita
 
 A cidadania não pode ser apenas uma promessa no papel: precisa ser respeito de verdade, e isso deve valer para todos.`
   },
-
   {
     titulo: "Saúde, qualidade de vida e padrões de beleza",
     texto: `Muitas pessoas desejam ter uma vida simples e saudável, em contato com os recursos naturais e com hábitos que favoreçam o bem-estar. Algumas já crescem com essa ideia de cuidar da saúde por meio de uma rotina equilibrada.
@@ -62,7 +57,6 @@ Por isso, tanto os procedimentos quanto as atividades físicas devem ser realiza
 
 Assim, é importante compreender que a saúde deve estar acima das cobranças estéticas e que cuidar de si mesmo significa buscar equilíbrio e qualidade de vida.`
   },
-
   {
     titulo: "Como os algoritmos influenciam nossas escolhas",
     texto: `Hoje, o que vemos, consumimos e até o que pensamos é influenciado pelos algoritmos. Eles definem o que aparece nas telas e podem mudar nossos gostos, hábitos e escolhas. Isso pode trazer benefícios, mas também apresenta riscos importantes.
@@ -73,7 +67,6 @@ Para mudar isso, é preciso mais transparência. As redes sociais deveriam expli
 
 Mas também devemos nos questionar e buscar referências fora das telas. A tecnologia pode nos ajudar, mas quem deve comandar nossas próprias vidas somos nós.`
   },
-
   {
     titulo: "Convivência em um mundo interligado",
     texto: `A migração faz parte da história humana há muito tempo, mas exige atenção aos desafios da convivência em sociedade. Acolher não é apenas permitir a entrada de pessoas em um país, mas também garantir dignidade e segurança.
@@ -84,7 +77,6 @@ Para enfrentar esses desafios, é preciso que os governantes melhorem as condiç
 
 A sociedade também tem um papel fundamental, praticando a empatia e o respeito às diferenças. Assim, a convivência pode se tornar uma oportunidade de crescimento coletivo, com dignidade e respeito para todas as pessoas, sejam elas de dentro ou de fora de um país.`
   },
-
   {
     titulo: "A ameaça de extinção da fauna brasileira",
     texto: `O Brasil abriga cerca de 1.296 espécies da fauna ameaçadas de extinção, devido a problemas ambientais causados principalmente pelas atividades humanas. Essa situação prejudica a biodiversidade e o equilíbrio ecológico.
@@ -97,31 +89,95 @@ Portanto, é fundamental que o governo e a sociedade tomem medidas para proteger
   }
 ];
 
-// Completa os 17 cartões com espaços reservados.
+// Mantém o portfólio com 17 cartões, deixando os textos restantes reservados.
 for (let i = redacoes.length + 1; i <= 17; i++) {
   redacoes.push({
     titulo: `Redação ${i}`,
-    texto: "Este espaço está reservado para adicionar sua redação."
+    texto: "Este espaço está reservado para adicionar sua redação.",
+    reservado: true
   });
 }
 
-// Mostra as redações na página.
 const lista = document.getElementById("lista-redacoes");
+const pesquisa = document.getElementById("pesquisa");
+const contador = document.getElementById("contador-redacoes");
+const modal = document.getElementById("modal-redacao");
+const modalTitulo = document.getElementById("modal-titulo");
+const modalTexto = document.getElementById("modal-texto");
+const fecharModal = document.getElementById("fechar-modal");
 
-if (lista) {
+function mostrarRedacoes(termo = "") {
+  if (!lista) return;
+
   lista.innerHTML = "";
+  const busca = termo.trim().toLocaleLowerCase("pt-BR");
 
-  redacoes.forEach((redacao, index) => {
+  const encontradas = redacoes
+    .map((redacao, index) => ({ ...redacao, numero: index + 1 }))
+    .filter(redacao =>
+      redacao.titulo.toLocaleLowerCase("pt-BR").includes(busca)
+    );
+
+  if (contador) {
+    contador.textContent = `${encontradas.length} de ${redacoes.length} redações`;
+  }
+
+  if (encontradas.length === 0) {
+    lista.innerHTML = '<p class="vazio">Nenhuma redação encontrada. Tente outra palavra.</p>';
+    return;
+  }
+
+  encontradas.forEach(redacao => {
     const cartao = document.createElement("button");
-
-    cartao.className = "cartao-redacao";
     cartao.type = "button";
-    cartao.textContent = `${index + 1}. ${redacao.titulo}`;
+    cartao.className = "cartao-redacao";
 
-    cartao.addEventListener("click", () => {
-      alert(`${redacao.titulo}\n\n${redacao.texto}`);
-    });
+    const numero = document.createElement("span");
+    numero.className = "numero-redacao";
+    numero.textContent = `REDAÇÃO ${String(redacao.numero).padStart(2, "0")}`;
 
+    const titulo = document.createElement("span");
+    titulo.className = "titulo-redacao";
+    titulo.textContent = redacao.titulo;
+
+    cartao.append(numero, titulo);
+
+    if (redacao.reservado) {
+      const aviso = document.createElement("span");
+      aviso.className = "reservado";
+      aviso.textContent = "Texto a ser adicionado";
+      cartao.appendChild(aviso);
+    }
+
+    cartao.addEventListener("click", () => abrirRedacao(redacao));
     lista.appendChild(cartao);
   });
 }
+
+function abrirRedacao(redacao) {
+  modalTitulo.textContent = redacao.titulo;
+  modalTexto.textContent = redacao.texto;
+  if (typeof modal.showModal === "function") {
+    modal.showModal();
+  } else {
+    alert(`${redacao.titulo}\\n\\n${redacao.texto}`);
+  }
+}
+
+if (pesquisa) {
+  pesquisa.addEventListener("input", event => {
+    mostrarRedacoes(event.target.value);
+  });
+}
+
+if (fecharModal) {
+  fecharModal.addEventListener("click", () => modal.close());
+}
+
+if (modal) {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.close();
+  });
+}
+
+mostrarRedacoes();

@@ -1,0 +1,24 @@
+SITE DE FORMATURA — SCRAPBOOK
+
+Conteúdo:
+- index.html
+- css/style.css
+- js/script.js
+- assets/imagens/ (pasta para suas fotos)
+
+COMO ABRIR:
+1. Extraia o arquivo ZIP.
+2. Abra a pasta site_formatura_completo.
+3. Dê dois cliques em index.html para abrir no navegador.
+
+COMO COLOCAR SUAS FOTOS:
+- Adicione suas imagens na pasta assets/imagens.
+- Para usar uma imagem no HTML, substitua o bloco de espaço reservado por:
+  <img src="assets/imagens/nome-da-foto.jpg" alt="Descrição da foto">
+- Ajuste o nome do arquivo para o nome real da sua foto.
+
+PORTFÓLIO:
+O JavaScript já apresenta 17 cartões: 8 com as redações enviadas e revisadas, e 9 reservados para completar depois. A pesquisa e a janela de leitura já funcionam.
+
+IMPORTANTE:
+As redações foram revisadas em ortografia e organização, mantendo as ideias principais. Confira os textos antes de entregar o trabalho.

@@ -1,157 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu álbum de formatura</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meu scrapbook de formatura: memórias da escola e portfólio de redações.">
+  <title>Meu álbum de formatura</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-
 <body>
-
-<header>
-    <h2>Meu álbum ♡</h2>
-
-    <nav>
-        <a href="#inicio">Início</a>
-        <a href="#memorias">Memórias</a>
-        <a href="#redacoes">Redações</a>
-        <a href="#sobre">Agradecimentos</a>
+  <header class="topo">
+    <a class="logo" href="#inicio">✿ Meu álbum</a>
+    <nav aria-label="Navegação principal">
+      <a href="#memorias">Memórias</a>
+      <a href="#redacoes">Redações</a>
+      <a href="#sobre">Sobre</a>
     </nav>
-</header>
+  </header>
 
-<section class="inicio" id="inicio">
-    <p>UM CAPÍTULO CHAMADO ENSINO MÉDIO</p>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <span class="etiqueta">MEU SCRAPBOOK DE FORMATURA</span>
+        <h1>Uma jornada cheia de <span>memórias</span></h1>
+        <p>Cada etapa teve sua história, cada aprendizado deixou uma lembrança. Este cantinho reúne um pouco da minha caminhada escolar.</p>
+        <a class="botao" href="#memorias">Ver minhas memórias ↓</a>
+      </div>
+      <div class="hero-foto" aria-label="Espaço para foto de formatura">
+        <span>✿</span>
+        <p>Adicione aqui uma foto especial</p>
+      </div>
+      <span class="decoracao decoracao-um">✦</span>
+      <span class="decoracao decoracao-dois">♡</span>
+    </section>
 
-    <h1>Pequenos momentos,<br>
-    grandes memórias.</h1>
+    <section class="secao" id="memorias">
+      <div class="cabecalho-secao">
+        <span class="etiqueta">CAPÍTULO 01</span>
+        <h2>Minha linha do tempo</h2>
+        <p>Um pouquinho de cada fase da minha vida escolar.</p>
+      </div>
 
-    <p>
-        Uma história cheia de amizades,
-        aprendizados, desafios e lembranças
-        que levarei para sempre.
-    </p>
+      <div class="linha-tempo">
+        <article class="memoria">
+          <div class="ano">01</div>
+          <div class="memoria-conteudo">
+            <span class="fase">PRIMEIROS PASSOS</span>
+            <h3>Jardim / Pré-escola</h3>
+            <p>Foi onde tudo começou: primeiras amizades, brincadeiras, descobertas e aprendizados.</p>
+            <div class="foto-placeholder">📷 Espaço para foto da pré-escola</div>
+          </div>
+        </article>
 
-    <a href="#memorias" class="botao">
-        Conheça minha história ♡
-    </a>
-</section>
+        <article class="memoria">
+          <div class="ano">02</div>
+          <div class="memoria-conteudo">
+            <span class="fase">NOVAS DESCOBERTAS</span>
+            <h3>Ensino Fundamental – Anos iniciais</h3>
+            <p>Uma fase de aprender a ler, escrever, fazer amizades e descobrir tantas coisas novas.</p>
+            <div class="foto-placeholder">📷 Espaço para foto dessa fase</div>
+          </div>
+        </article>
 
-<section id="memorias">
+        <article class="memoria">
+          <div class="ano">03</div>
+          <div class="memoria-conteudo">
+            <span class="fase">CRESCIMENTO</span>
+            <h3>Ensino Fundamental – Anos finais</h3>
+            <p>Novos desafios, professores, matérias e experiências que fizeram parte do meu crescimento.</p>
+            <div class="foto-placeholder">📷 Espaço para foto dessa fase</div>
+          </div>
+        </article>
 
-    <h2>Minha trajetória escolar</h2>
+        <article class="memoria">
+          <div class="ano">04</div>
+          <div class="memoria-conteudo">
+            <span class="fase">NOVOS CAMINHOS</span>
+            <h3>1º e 2º ano do Ensino Médio</h3>
+            <p>Momentos de mudanças, responsabilidades, amizades e aprendizados importantes.</p>
+            <div class="foto-placeholder">📷 Espaço para foto dessa fase</div>
+          </div>
+        </article>
 
-    <p class="subtitulo">
-        Cada fase deixou uma lembrança especial.
-    </p>
+        <article class="memoria">
+          <div class="ano">05</div>
+          <div class="memoria-conteudo">
+            <span class="fase">UM NOVO COMEÇO</span>
+            <h3>3º ano – Formatura</h3>
+            <p>O encerramento de um ciclo especial e o começo de muitos sonhos e possibilidades.</p>
+            <div class="foto-placeholder">📷 Espaço para foto da formatura</div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <div class="linha-tempo">
+    <section class="secao secao-redacoes" id="redacoes">
+      <div class="cabecalho-secao">
+        <span class="etiqueta">CAPÍTULO 02</span>
+        <h2>Meu portfólio de redações</h2>
+        <p>Textos, ideias e temas que fizeram parte da minha trajetória.</p>
+      </div>
+      <div class="barra-pesquisa">
+        <label for="pesquisa">Pesquisar redação</label>
+        <input id="pesquisa" type="search" placeholder="Digite uma palavra ou tema...">
+      </div>
+      <p class="contador" id="contador-redacoes" aria-live="polite"></p>
+      <div class="grade-redacoes" id="lista-redacoes"></div>
+    </section>
 
-        <div class="memoria">
-            <h3>🌷 Jardim de Infância</h3>
+    <section class="sobre" id="sobre">
+      <span class="etiqueta">CAPÍTULO 03</span>
+      <h2>Uma história que continua...</h2>
+      <p>Levo comigo as lembranças, as amizades e tudo o que aprendi. A escola foi parte da minha história, mas ainda existem muitos capítulos para escrever.</p>
+      <span class="coracao">♡</span>
+    </section>
+  </main>
 
-            <img src="assets/imagens/infancia.jpg"
-            alt="Minha fotografia de infância">
+  <footer>
+    <p>Feito com carinho para guardar uma etapa especial. <span>♡</span></p>
+  </footer>
 
-            <p>
-                Aqui começaram minhas primeiras
-                descobertas, amizades e aventuras.
-                Uma época cheia de inocência e alegria.
-            </p>
-        </div>
-
-        <div class="memoria">
-            <h3>♡ Ensino Fundamental</h3>
-
-            <div class="foto-vazia">
-                Coloque sua foto aqui
-            </div>
-
-            <p>
-                Conte aqui suas lembranças,
-                amizades, professores e momentos
-                inesquecíveis dessa fase.
-            </p>
-        </div>
-
-        <div class="memoria">
-            <h3>♡ 1º ano do Ensino Médio</h3>
-
-            <div class="foto-vazia">
-                Coloque sua foto aqui
-            </div>
-
-            <p>
-                Uma nova etapa, novas experiências
-                e muitos desafios pela frente.
-            </p>
-        </div>
-
-        <div class="memoria">
-            <h3>♡ 2º ano do Ensino Médio</h3>
-
-            <div class="foto-vazia">
-                Coloque sua foto aqui
-            </div>
-
-            <p>
-                Um ano de amadurecimento,
-                aprendizados e histórias especiais.
-            </p>
-        </div>
-
-        <div class="memoria">
-            <h3>♡ 3º ano do Ensino Médio</h3>
-
-            <div class="foto-vazia">
-                Coloque sua foto aqui
-            </div>
-
-            <p>
-                O último capítulo dessa jornada.
-                Uma mistura de saudade, felicidade
-                e expectativa pelo futuro.
-            </p>
-        </div>
-
+  <dialog id="modal-redacao" aria-labelledby="modal-titulo">
+    <div class="modal-cabecalho">
+      <span class="etiqueta">PORTFÓLIO DE REDAÇÕES</span>
+      <button class="fechar-modal" id="fechar-modal" aria-label="Fechar">×</button>
     </div>
-</section>
-
-<section id="redacoes">
-
-    <h2>Meu portfólio de redações</h2>
-
-    <p class="subtitulo">
-        17 produções que fizeram parte da minha trajetória.
-    </p>
-
-    <div id="lista-redacoes" class="redacoes"></div>
-
-</section>
-
-<section id="sobre">
-
-    <h2>Uma etapa que ficará para sempre ♡</h2>
-
-    <p>
-        Levo comigo muito mais do que conteúdos
-        e atividades. Levo amizades, experiências,
-        aprendizados e lembranças que farão parte
-        da minha história.
-    </p>
-
-    <h3>Com carinho, minha versão de hoje. 💗</h3>
-
-</section>
-
-<footer>
-    <p>Feito com carinho ♡ | Memórias da vida escolar</p>
-</footer>
-
-<script src="js/script.js"></script>
-
+    <h2 id="modal-titulo"></h2>
+    <div class="modal-texto" id="modal-texto"></div>
+  </dialog>
 </body>
 </html>
-<div id="lista-redacoes"></div>
-<script src="js/script.js"></script>
