@@ -1,0 +1,1 @@
+Adicione suas fotos nesta pasta e depois use os caminhos assets/imagens/nome-da-foto.jpg no index.html.

@@ -193,3 +193,30 @@ dialog h2 { font-size: 1.8rem; margin: 20px 0; }
   .cartao-redacao { min-height: auto; }
   dialog { padding: 22px; }
 }
+
+
+/* Fotografias pessoais da linha do tempo */
+.foto-memoria {
+  margin: 18px 0 0;
+  padding: 10px;
+  background: #fffafd;
+  border: 1px solid #eaddec;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(91, 62, 112, .08);
+}
+.foto-memoria img {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  background: #f6eff9;
+}
+.foto-memoria figcaption {
+  padding: 9px 5px 2px;
+  text-align: center;
+  color: #8b69ad;
+  font-size: .84rem;
+  font-style: italic;
+}
